@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const tabs = document.querySelectorAll('.showcase-tab');
   const panels = {
     plan: document.getElementById('panel-plan'),
+    graph: document.getElementById('panel-graph'),
+    heatmap: document.getElementById('panel-heatmap'),
+    timeline: document.getElementById('panel-timeline'),
     subfunctions: document.getElementById('panel-subfunctions'),
     inputs: document.getElementById('panel-inputs'),
     copypaste: document.getElementById('panel-copypaste'),
