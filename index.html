@@ -30,7 +30,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 
 <body>
@@ -422,78 +422,103 @@
           </div>
         </div>
 
-        <!-- 9 Feature Cards -->
-        <div class="features-grid">
+        <!-- 9 Animated Feature Cards (spacious bento with live mini visuals) -->
+        <div class="features-grid features-grid-animated">
           <div class="feature-box">
-            <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            <div class="mini-stage" aria-hidden="true">
+              <div class="ms-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="ms-tag">Whisper Local</span>
             </div>
             <h4>Hands-Free Voice Input</h4>
-            <p>Hold <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> or say "Hey Socket". On-device speech recognition runs locally in WebAssembly with zero audio sent to external servers.</p>
+            <p>Hold <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> or say "Hey Socket". On-device speech recognition runs locally with zero audio sent out.</p>
           </div>
 
           <div class="feature-box">
-            <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11.2 16.5 6.8"/><path d="M7.5 12.8 16.5 17.2"/></svg>
+            <div class="mini-stage" aria-hidden="true">
+              <svg class="ms-graph-svg" viewBox="0 0 180 54">
+                <path class="ms-edge" d="M 32 27 C 58 27, 58 27, 86 27" />
+                <path class="ms-edge e-indigo" d="M 94 27 C 118 27, 118 14, 146 14" />
+                <path class="ms-edge e-amber" d="M 94 27 C 118 27, 118 40, 146 40" />
+                <circle cx="28" cy="27" r="6" fill="#5dcaa5" />
+                <circle cx="90" cy="27" r="6" fill="#818cf8" />
+                <circle cx="150" cy="14" r="5.5" fill="#5dcaa5" />
+                <circle cx="150" cy="40" r="5.5" fill="#f5b942" />
+              </svg>
             </div>
             <h4>Interactive Dependency Graph</h4>
-            <p>Inspect inputs, outputs, multipath IF/ELSE branches, delays, and break nodes with hover tracing and Spacebar path locking across large flows.</p>
+            <p>Inspect inputs, outputs, multipath IF/ELSE branches, delays, and break nodes with hover tracing and Spacebar path locking.</p>
           </div>
 
           <div class="feature-box">
-            <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+            <div class="mini-stage" aria-hidden="true">
+              <span class="ms-jump-pill">Flow</span>
+              <span class="ms-jump-arrow">⇄</span>
+              <span class="ms-jump-pill ms-rainbow-ring">Graph</span>
             </div>
             <h4>Flow ↔ Graph 3-Dot Jump</h4>
-            <p>Jump between Flow and Graph right from any step's 3-dot menu with synced 100% zoom, clean side-panel handling, and a 1.5s animated focus ring.</p>
+            <p>Jump between Flow and Graph from any step's 3-dot menu with synced 100% zoom and a 1.5s animated multi-color focus ring.</p>
           </div>
 
           <div class="feature-box">
-            <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            <div class="mini-stage ms-col" aria-hidden="true">
+              <div class="ms-chips">
+                <span class="ms-chip ok">100% ok</span>
+                <span class="ms-chip mid">64% T/F</span>
+                <span class="ms-chip err">2% err</span>
+              </div>
+              <div class="ms-heat-bar"></div>
             </div>
             <h4>Execution Heatmap</h4>
-            <p>Visualize step volume, success/error percentages, and IF True/False splits in Published view—plus filter logs directly by step or error code.</p>
+            <p>Visualize step volume, success/error percentages, and IF True/False splits in Published view—plus filter logs by error code.</p>
           </div>
 
           <div class="feature-box">
-            <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 16h8"/><path d="M11 11h7"/><path d="M7 6h5"/></svg>
+            <div class="mini-stage ms-col" aria-hidden="true">
+              <div class="ms-wf"><i class="w1"></i></div>
+              <div class="ms-wf"><i class="w2"></i></div>
+              <div class="ms-wf"><i class="w3"></i></div>
             </div>
             <h4>Log Timeline &amp; Export</h4>
-            <p>Analyze latency waterfalls and overlapping step execution like Chrome DevTools, then download visible filtered logs with input, output, and timestamps.</p>
+            <p>Analyze latency waterfalls and overlapping execution like Chrome DevTools, then download visible filtered logs as JSON.</p>
           </div>
 
           <div class="feature-box">
-            <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <div class="mini-stage" aria-hidden="true">
+              <span class="ms-code-chip">&lt;/&gt; index.js</span>
+              <span class="ms-jump-arrow">⇄</span>
+              <span class="ms-sync-chip"><i class="live-dot"></i> Form</span>
             </div>
             <h4>Subfunctions in JS Steps</h4>
-            <p>Add app actions inside JavaScript steps using a visual form with connection pickers and generated fields—kept in sync with your code plus one-click Beautify.</p>
+            <p>Add app actions inside JavaScript steps with a visual form synced straight to your code, plus one-click Beautify.</p>
           </div>
 
           <div class="feature-box">
-            <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <div class="mini-stage" aria-hidden="true">
+              <span class="ms-old">step_1</span>
+              <span class="ms-jump-arrow">→</span>
+              <span class="ms-new">formatOrder</span>
             </div>
-            <h4>Canvas Awareness &amp; Rename</h4>
-            <p>SOCKET reads your open canvas, selected step, and errors directly—and smart step rename cascades updated variable paths across the whole flow.</p>
+            <h4>Smart Step Rename</h4>
+            <p>Rename any step and automatically cascade updated variable paths across downstream steps and responses.</p>
           </div>
 
           <div class="feature-box">
-            <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+            <div class="mini-stage ms-wrap" aria-hidden="true">
+              <span class="ms-model">OpenAI</span>
+              <span class="ms-model">Claude</span>
+              <span class="ms-model">Gemini</span>
+              <span class="ms-model">Ollama</span>
             </div>
             <h4>Bring Your Own AI</h4>
-            <p>Connect your preferred model with your own key: OpenAI, Anthropic, Gemini, Groq, OpenRouter, or local models running on your machine via Ollama.</p>
+            <p>Connect your preferred model with your own key: OpenAI, Anthropic, Gemini, Groq, OpenRouter, or local Ollama models.</p>
           </div>
 
           <div class="feature-box">
-            <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div class="mini-stage" aria-hidden="true">
+              <span class="ms-shield"><i class="live-dot"></i> 0 Telemetry • AGPL-3.0</span>
             </div>
             <h4>Private &amp; Embed Ready</h4>
-            <p>No telemetry or tracking, works on custom viaSocket embeds and Developer Hub plugs, and opens an interactive feature tour on fresh install.</p>
+            <p>No tracking or external databases. Works on custom viaSocket embeds, Developer Hub plugs, and opens a feature tour on install.</p>
           </div>
         </div>
       </div>
@@ -704,7 +729,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 
 </html>

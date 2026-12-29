@@ -2140,3 +2140,284 @@ kbd {
   from { left: 39%; opacity: 0.55; }
   to { left: 92%; opacity: 0.95; }
 }
+
+/* ---------- Interactive Spotlight & Stagger Animations on All Feature Cards ---------- */
+.features-grid .feature-box {
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.features-grid .feature-box.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.features-grid .feature-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(93, 202, 165, 0.16),
+    rgba(129, 140, 248, 0.06) 42%,
+    transparent 70%
+  );
+  transition: opacity 0.28s ease;
+}
+
+.features-grid .feature-box:hover::before {
+  opacity: 1;
+}
+
+.features-grid .feature-box:hover {
+  transform: translateY(-4px);
+  border-color: rgba(93, 202, 165, 0.52);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22), 0 0 22px rgba(93, 202, 165, 0.12);
+}
+
+.features-grid .feature-box .box-icon-wrap {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.features-grid .feature-box:hover .box-icon-wrap {
+  transform: scale(1.1) rotate(-4deg);
+  color: #5dcaa5;
+  background: rgba(93, 202, 165, 0.18);
+  box-shadow: 0 0 16px rgba(93, 202, 165, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .features-grid .feature-box {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Spacious Animated Feature Cards (v7) ---------- */
+.features-grid-animated {
+  margin-top: 3.5rem !important;
+  gap: 1.75rem !important;
+}
+
+.features-grid-animated .feature-box {
+  padding: 1.75rem !important;
+  border-radius: 18px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.features-grid-animated .feature-box h4 {
+  margin: 0.25rem 0 0;
+  font-size: 1.08rem;
+}
+
+.features-grid-animated .feature-box p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.mini-stage {
+  height: 76px;
+  border-radius: 12px;
+  background-color: rgba(11, 16, 22, 0.78);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 14px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 14px;
+  overflow: hidden;
+}
+
+.mini-stage.ms-col {
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mini-stage.ms-wrap {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ms-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+}
+
+.ms-wave i {
+  width: 4px;
+  height: 12px;
+  border-radius: 999px;
+  background: #5dcaa5;
+  animation: msWave 1.15s ease-in-out infinite;
+}
+.ms-wave i:nth-child(2) { animation-delay: 0.1s; height: 22px; }
+.ms-wave i:nth-child(3) { animation-delay: 0.2s; height: 28px; }
+.ms-wave i:nth-child(4) { animation-delay: 0.3s; height: 18px; }
+.ms-wave i:nth-child(5) { animation-delay: 0.4s; height: 26px; }
+.ms-wave i:nth-child(6) { animation-delay: 0.5s; height: 16px; }
+.ms-wave i:nth-child(7) { animation-delay: 0.6s; height: 10px; }
+
+@keyframes msWave {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.ms-tag,
+.ms-model,
+.ms-code-chip,
+.ms-sync-chip,
+.ms-jump-pill,
+.ms-old,
+.ms-new,
+.ms-shield {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #dbe7f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+}
+
+.ms-sync-chip,
+.ms-new,
+.ms-shield {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #5dcaa5;
+  background: rgba(93, 202, 165, 0.14);
+  border-color: rgba(93, 202, 165, 0.35);
+}
+
+.ms-old {
+  color: #93a0ae;
+  text-decoration: line-through;
+}
+
+.ms-jump-arrow {
+  color: #5dcaa5;
+  font-weight: 700;
+  animation: msArrow 1.5s ease-in-out infinite;
+}
+
+@keyframes msArrow {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
+@property --ms-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.ms-rainbow-ring {
+  border: 1.8px solid transparent;
+  background:
+    linear-gradient(#121922, #121922) padding-box,
+    conic-gradient(from var(--ms-angle), #6366f1, #ec4899, #f59e0b, #10b981, #06b6d4, #6366f1) border-box;
+  animation: msSpin 2.6s linear infinite;
+}
+
+@keyframes msSpin {
+  to { --ms-angle: 360deg; }
+}
+
+.ms-graph-svg {
+  width: 100%;
+  height: 54px;
+}
+
+.ms-edge {
+  fill: none;
+  stroke: #5dcaa5;
+  stroke-width: 2;
+  stroke-dasharray: 80;
+  animation: msEdgeFlow 2.2s ease-in-out infinite alternate;
+}
+.ms-edge.e-indigo { stroke: #818cf8; }
+.ms-edge.e-amber { stroke: #f5b942; }
+
+@keyframes msEdgeFlow {
+  from { stroke-dashoffset: 30; opacity: 0.55; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.ms-chips {
+  display: flex;
+  gap: 6px;
+}
+
+.ms-chip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.ms-chip.ok { background: rgba(93, 202, 165, 0.18); color: #5dcaa5; }
+.ms-chip.mid { background: rgba(245, 185, 66, 0.18); color: #f5b942; }
+.ms-chip.err { background: rgba(248, 113, 113, 0.2); color: #f87171; }
+
+.ms-heat-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6, #10b981, #f5b942, #f97316, #ef4444);
+  animation: lhPulse 2s ease-in-out infinite alternate;
+}
+
+.ms-wf {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.ms-wf i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  animation: msWfSlide 2.6s ease-in-out infinite alternate;
+}
+.ms-wf .w1 { left: 4%; width: 28%; background: #5dcaa5; }
+.ms-wf .w2 { left: 26%; width: 42%; background: #818cf8; animation-delay: 0.25s; }
+.ms-wf .w3 { left: 56%; width: 32%; background: #f5b942; animation-delay: 0.5s; }
+
+@keyframes msWfSlide {
+  from { opacity: 0.65; transform: scaleX(0.92); }
+  to { opacity: 1; transform: scaleX(1.04); }
+}
+
+.ms-model {
+  animation: msModelPulse 3s ease-in-out infinite;
+}
+.ms-model:nth-child(2) { animation-delay: 0.4s; }
+.ms-model:nth-child(3) { animation-delay: 0.8s; }
+.ms-model:nth-child(4) { animation-delay: 1.2s; }
+
+@keyframes msModelPulse {
+  0%, 100% { border-color: rgba(255, 255, 255, 0.12); color: #cbd5e1; }
+  50% { border-color: rgba(93, 202, 165, 0.45); color: #5dcaa5; }
+}

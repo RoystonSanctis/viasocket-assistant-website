@@ -982,3 +982,32 @@ document.addEventListener('DOMContentLoaded', () => {
     setMode(next);
   }, 3500);
 })();
+
+/* ---------- Interactive Spotlight & Scroll Reveal on All Feature Cards ---------- */
+(function () {
+  var cards = document.querySelectorAll('.features-grid .feature-box');
+  if (!cards.length) return;
+
+  cards.forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var idx = Array.prototype.indexOf.call(cards, el);
+        setTimeout(function () { el.classList.add('is-visible'); }, (idx % 3) * 70);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(function (c) { io.observe(c); });
+  } else {
+    cards.forEach(function (c) { c.classList.add('is-visible'); });
+  }
+})();
