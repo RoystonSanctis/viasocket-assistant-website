@@ -947,3 +947,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initReleaseAutoDetect();
 });
+
+/* ---------- Interactive Graph Mode Toggle (All <-> Debug Trace) ---------- */
+(function () {
+  var frame = document.getElementById('graph-crossfade-frame');
+  var buttons = document.querySelectorAll('.gmd-btn');
+  if (!frame || !buttons.length) return;
+
+  function setMode(mode) {
+    frame.setAttribute('data-mode', mode);
+    buttons.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-graph-mode') === mode);
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setMode(btn.getAttribute('data-graph-mode') || 'all');
+    });
+  });
+
+  // Gentle auto-toggle every 3.5s while the Graph panel is active and not hovered
+  var hovered = false;
+  frame.addEventListener('mouseenter', function () { hovered = true; });
+  frame.addEventListener('mouseleave', function () { hovered = false; });
+
+  setInterval(function () {
+    var panel = document.getElementById('panel-graph');
+    if (hovered || !panel || !panel.classList.contains('active')) return;
+    var next = frame.getAttribute('data-mode') === 'all' ? 'trace' : 'all';
+    setMode(next);
+  }, 3500);
+})();

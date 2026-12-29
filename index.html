@@ -30,7 +30,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 
 <body>
@@ -286,7 +286,11 @@
             </button>
             <button class="showcase-tab" role="tab" aria-selected="false" data-tab="heatmap">
               <svg class="tab-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-              <span class="tab-label">Heatmap &amp; Timeline</span>
+              <span class="tab-label">Execution Heatmap</span>
+            </button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-tab="timeline">
+              <svg class="tab-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 16h8"/><path d="M11 11h7"/><path d="M7 6h5"/></svg>
+              <span class="tab-label">Log Timeline</span>
             </button>
             <button class="showcase-tab" role="tab" aria-selected="false" data-tab="subfunctions">
               <svg class="tab-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -320,51 +324,65 @@
                 <h3>Interactive Dependency Graph</h3>
                 <p>Switch to the Graph tab anytime in standard or AI flows to trace inputs, outputs, multipath IF/ELSE conditions, delays, and active execution paths in Log &amp; Debug modes.</p>
                 <ul class="feature-bullets">
+                  <li>Toggle between full graph and focused Debug path tracing</li>
                   <li>Hover path tracing and Spacebar locking across huge flows</li>
                   <li>Jump directly between Flow and Graph via the 3-dot menu</li>
-                  <li>Synced 100% Flow zoom with animated multi-color focus ring</li>
                 </ul>
+                <div class="graph-mode-demo" role="group" aria-label="Graph preview mode">
+                  <button type="button" class="gmd-btn active" data-graph-mode="all">All Connections</button>
+                  <button type="button" class="gmd-btn" data-graph-mode="trace">Debug Trace</button>
+                </div>
               </div>
-              <div class="panel-media panel-media-live">
-                <div class="live-stage live-graph">
-                  <svg class="lg-edges" viewBox="0 0 420 240" aria-hidden="true">
-                    <path class="lg-edge" d="M 110 72 C 165 72, 165 72, 215 72" />
-                    <path class="lg-edge lg-edge-blue" d="M 285 98 C 285 138, 128 118, 128 158" />
-                    <path class="lg-edge lg-edge-amber" d="M 285 98 C 285 138, 300 118, 300 158" />
-                  </svg>
-                  <div class="lg-node lg-trigger"><span class="lg-dot"></span>Webhook Trigger</div>
-                  <div class="lg-node lg-js"><span class="lg-badge">JS</span>Transform Payload</div>
-                  <div class="lg-node lg-if"><span class="lg-dot lg-dot-blue"></span>IF Order &gt; 100</div>
-                  <div class="lg-node lg-slack"><span class="lg-dot lg-dot-amber"></span>Notify Slack</div>
-                  <div class="lg-pill">Log &amp; Debug • Flow ⇄ Graph</div>
+              <div class="panel-media panel-media-shot">
+                <div class="shot-frame graph-crossfade-frame" id="graph-crossfade-frame" data-mode="all">
+                  <img src="assets/screenshot-7-dependency-graph.jpg"
+                    alt="viaSocket Assistant Dependency Graph full view" class="shot-img shot-base" loading="lazy">
+                  <img src="assets/screenshot-8-dependency-graph-trace.jpg"
+                    alt="viaSocket Assistant Dependency Graph Debug hover trace" class="shot-img shot-trace" loading="lazy">
+                  <span class="shot-live-badge"><i class="live-dot"></i> Live Debug Trace • Hover or click mode</span>
                 </div>
               </div>
             </div>
 
             <div class="showcase-panel" id="panel-heatmap">
               <div class="panel-info">
-                <h3>Execution Heatmap &amp; Log Timeline</h3>
-                <p>Toggle Heatmap in Published view to visualize volume, success/error rates, and IF True/False splits right on the flow—then inspect latency waterfalls and export filtered logs.</p>
+                <h3>Execution Heatmap</h3>
+                <p>Toggle Heatmap in Published view to visualize step volume, success/error percentages, and IF True/False splits right on the flow canvas—with instant log filtering.</p>
                 <ul class="feature-bullets">
-                  <li>Filter logs directly from step badges or specific error codes</li>
-                  <li>Chrome DevTools-style waterfall timeline with overlap detection</li>
-                  <li>One-click export of visible filtered logs (input, output &amp; timestamp)</li>
+                  <li>Color-coded volume intensity across every step &amp; branch</li>
+                  <li>Hover any percentage chip to filter Success, Failed, True/False</li>
+                  <li>Filter logs directly by specific HTTP error codes</li>
                 </ul>
               </div>
-              <div class="panel-media panel-media-live">
-                <div class="live-stage live-heat">
-                  <div class="lh-chips">
-                    <span class="lh-chip ok">100% ok</span>
-                    <span class="lh-chip mid">64% • T/F</span>
-                    <span class="lh-chip err">12% • 2% err</span>
+              <div class="panel-media panel-media-shot">
+                <div class="shot-frame heat-shot-frame">
+                  <img src="assets/screenshot-9-execution-heatmap.jpg"
+                    alt="viaSocket Assistant Execution Heatmap on Published view" class="shot-img" loading="lazy">
+                  <div class="shot-float-chips" aria-hidden="true">
+                    <span class="sfc ok">561 logs analyzed</span>
+                    <span class="sfc mint">100% ok</span>
+                    <span class="sfc warm">96% / 3% / 1%</span>
                   </div>
-                  <div class="lh-waterfall">
-                    <div class="lh-row"><span>Trigger</span><div class="lh-track"><i class="lh-bar lb1"></i></div><span>12 ms</span></div>
-                    <div class="lh-row"><span>JS Step</span><div class="lh-track"><i class="lh-bar lb2"></i></div><span>38 ms</span></div>
-                    <div class="lh-row"><span>API Call</span><div class="lh-track"><i class="lh-bar lb3"></i></div><span>415 ms</span></div>
-                    <div class="lh-row"><span>Notify</span><div class="lh-track"><i class="lh-bar lb4"></i></div><span>64 ms</span></div>
-                  </div>
-                  <div class="lh-scale"><span>0% vol</span><div class="lh-gradient"></div><span>100% vol</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-panel" id="panel-timeline">
+              <div class="panel-info">
+                <h3>Log Timeline &amp; Export</h3>
+                <p>Analyze step execution latency and overlapping parallel runs like Chrome DevTools Network—then download visible filtered logs in one click.</p>
+                <ul class="feature-bullets">
+                  <li>Waterfall bars with queue wait, duration, and overlap tags</li>
+                  <li>Dark &amp; light mode themed timeline inside the Logs tab</li>
+                  <li>Export filtered logs (input, output &amp; timestamps) as JSON</li>
+                </ul>
+              </div>
+              <div class="panel-media panel-media-shot">
+                <div class="shot-frame timeline-shot-frame">
+                  <img src="assets/screenshot-10-log-timeline.jpg"
+                    alt="viaSocket Assistant Log Timeline waterfall view" class="shot-img" loading="lazy">
+                  <div class="timeline-playhead" aria-hidden="true"></div>
+                  <span class="shot-live-badge"><i class="live-dot indigo"></i> 1.20s latency • 2 overlapping • Download Log</span>
                 </div>
               </div>
             </div>
@@ -686,7 +704,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 
 </html>
