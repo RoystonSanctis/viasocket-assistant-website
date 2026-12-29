@@ -30,7 +30,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 
 <body>
@@ -205,16 +205,16 @@
       data-assist-thought="Hi, I'm SOCKET. Let's inspect and build workflows on your canvas.">
       <div class="container hero-content">
         <div class="badge-pill">
-          <span class="badge-text" data-release-badge><span data-release-version>v0.5.3</span> now available for Chrome</span>
+          <span class="badge-text" data-release-badge><span data-release-version>v0.7.3</span> now available for Chrome</span>
         </div>
 
         <h1 class="hero-title">
-          Build viaSocket flows <br class="title-br">
-          with on-canvas voice and AI
+          Build, graph &amp; debug viaSocket flows <br class="title-br">
+          with voice and on-canvas AI
         </h1>
 
         <p class="hero-subtitle">
-          SOCKET plans, configures, tests, and refines your automations through voice and conversation, right on the flow canvas.
+          SOCKET plans, builds, and tests workflows by voice or chat—plus adds an interactive dependency graph, execution heatmaps, log timelines, and one-click exports right on your canvas.
         </p>
 
         <div class="hero-cta-group">
@@ -233,16 +233,16 @@
             <span>On-Device Whisper STT</span>
           </div>
           <div class="trust-item">
-            <svg class="trust-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
-            <span>Plans Before Modifying</span>
+            <svg class="trust-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11.2 16.5 6.8"/><path d="M7.5 12.8 16.5 17.2"/></svg>
+            <span>Interactive Dependency Graph</span>
+          </div>
+          <div class="trust-item">
+            <svg class="trust-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            <span>Execution Heatmaps</span>
           </div>
           <div class="trust-item">
             <svg class="trust-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             <span>Bring Your Own Keys</span>
-          </div>
-          <div class="trust-item">
-            <svg class="trust-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            <span>Flows and Embeds</span>
           </div>
         </div>
 
@@ -280,17 +280,21 @@
               <svg class="tab-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/></svg>
               <span class="tab-label">Plans First</span>
             </button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-tab="graph">
+              <svg class="tab-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11.2 16.5 6.8"/><path d="M7.5 12.8 16.5 17.2"/></svg>
+              <span class="tab-label">Dependency Graph</span>
+            </button>
+            <button class="showcase-tab" role="tab" aria-selected="false" data-tab="heatmap">
+              <svg class="tab-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              <span class="tab-label">Heatmap &amp; Timeline</span>
+            </button>
             <button class="showcase-tab" role="tab" aria-selected="false" data-tab="subfunctions">
               <svg class="tab-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              <span class="tab-label">Subfunctions and JS</span>
-            </button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-tab="inputs">
-              <svg class="tab-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M5 9v3a2 2 0 0 0 2 2h2m6 0h2a2 2 0 0 0 2-2V9"/></svg>
-              <span class="tab-label">Live Data Mapping</span>
+              <span class="tab-label">Subfunctions &amp; JS</span>
             </button>
             <button class="showcase-tab" role="tab" aria-selected="false" data-tab="copypaste">
               <svg class="tab-icon-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span class="tab-label">Copy, Paste and Export</span>
+              <span class="tab-label">Copy, Paste &amp; Export</span>
             </button>
           </div>
 
@@ -311,6 +315,60 @@
               </div>
             </div>
 
+            <div class="showcase-panel" id="panel-graph">
+              <div class="panel-info">
+                <h3>Interactive Dependency Graph</h3>
+                <p>Switch to the Graph tab anytime in standard or AI flows to trace inputs, outputs, multipath IF/ELSE conditions, delays, and active execution paths in Log &amp; Debug modes.</p>
+                <ul class="feature-bullets">
+                  <li>Hover path tracing and Spacebar locking across huge flows</li>
+                  <li>Jump directly between Flow and Graph via the 3-dot menu</li>
+                  <li>Synced 100% Flow zoom with animated multi-color focus ring</li>
+                </ul>
+              </div>
+              <div class="panel-media panel-media-live">
+                <div class="live-stage live-graph">
+                  <svg class="lg-edges" viewBox="0 0 420 240" aria-hidden="true">
+                    <path class="lg-edge" d="M 110 72 C 165 72, 165 72, 215 72" />
+                    <path class="lg-edge lg-edge-blue" d="M 285 98 C 285 138, 128 118, 128 158" />
+                    <path class="lg-edge lg-edge-amber" d="M 285 98 C 285 138, 300 118, 300 158" />
+                  </svg>
+                  <div class="lg-node lg-trigger"><span class="lg-dot"></span>Webhook Trigger</div>
+                  <div class="lg-node lg-js"><span class="lg-badge">JS</span>Transform Payload</div>
+                  <div class="lg-node lg-if"><span class="lg-dot lg-dot-blue"></span>IF Order &gt; 100</div>
+                  <div class="lg-node lg-slack"><span class="lg-dot lg-dot-amber"></span>Notify Slack</div>
+                  <div class="lg-pill">Log &amp; Debug • Flow ⇄ Graph</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-panel" id="panel-heatmap">
+              <div class="panel-info">
+                <h3>Execution Heatmap &amp; Log Timeline</h3>
+                <p>Toggle Heatmap in Published view to visualize volume, success/error rates, and IF True/False splits right on the flow—then inspect latency waterfalls and export filtered logs.</p>
+                <ul class="feature-bullets">
+                  <li>Filter logs directly from step badges or specific error codes</li>
+                  <li>Chrome DevTools-style waterfall timeline with overlap detection</li>
+                  <li>One-click export of visible filtered logs (input, output &amp; timestamp)</li>
+                </ul>
+              </div>
+              <div class="panel-media panel-media-live">
+                <div class="live-stage live-heat">
+                  <div class="lh-chips">
+                    <span class="lh-chip ok">100% ok</span>
+                    <span class="lh-chip mid">64% • T/F</span>
+                    <span class="lh-chip err">12% • 2% err</span>
+                  </div>
+                  <div class="lh-waterfall">
+                    <div class="lh-row"><span>Trigger</span><div class="lh-track"><i class="lh-bar lb1"></i></div><span>12 ms</span></div>
+                    <div class="lh-row"><span>JS Step</span><div class="lh-track"><i class="lh-bar lb2"></i></div><span>38 ms</span></div>
+                    <div class="lh-row"><span>API Call</span><div class="lh-track"><i class="lh-bar lb3"></i></div><span>415 ms</span></div>
+                    <div class="lh-row"><span>Notify</span><div class="lh-track"><i class="lh-bar lb4"></i></div><span>64 ms</span></div>
+                  </div>
+                  <div class="lh-scale"><span>0% vol</span><div class="lh-gradient"></div><span>100% vol</span></div>
+                </div>
+              </div>
+            </div>
+
             <div class="showcase-panel" id="panel-subfunctions">
               <div class="panel-info">
                 <h3>Native Subfunctions in JS Steps</h3>
@@ -325,23 +383,6 @@
               <div class="panel-media">
                 <img src="assets/screenshot-3-english-flow-subfunctions-1280x800.png"
                   alt="English flows with subfunctions" loading="lazy">
-              </div>
-            </div>
-
-            <div class="showcase-panel" id="panel-inputs">
-              <div class="panel-info">
-                <h3>Tests as it goes with real data</h3>
-                <p>SOCKET inspects real responses from previous steps, mapping accurate payload keys instead of
-                  guesswork. Sensitive actions like sending emails or updating records ask permission first.</p>
-                <ul class="feature-bullets">
-                  <li>Context-aware variable suggestions from previous executions</li>
-                  <li>Interactive run log inspection and troubleshooting</li>
-                  <li>Explains error stacks in plain conversational language</li>
-                </ul>
-              </div>
-              <div class="panel-media">
-                <img src="assets/screenshot-4-subfunction-inputs-1280x800.png" alt="Live input data mapping"
-                  loading="lazy">
               </div>
             </div>
 
@@ -363,22 +404,62 @@
           </div>
         </div>
 
-        <!-- 6 Feature Cards -->
+        <!-- 9 Feature Cards -->
         <div class="features-grid">
           <div class="feature-box">
             <div class="box-icon-wrap">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
             </div>
             <h4>Hands-Free Voice Input</h4>
-            <p>Hold <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> or say "Hey Socket". On-device speech recognition runs locally in WebAssembly with zero audio transmission to external servers.</p>
+            <p>Hold <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> or say "Hey Socket". On-device speech recognition runs locally in WebAssembly with zero audio sent to external servers.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="box-icon-wrap">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 11.2 16.5 6.8"/><path d="M7.5 12.8 16.5 17.2"/></svg>
+            </div>
+            <h4>Interactive Dependency Graph</h4>
+            <p>Inspect inputs, outputs, multipath IF/ELSE branches, delays, and break nodes with hover tracing and Spacebar path locking across large flows.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="box-icon-wrap">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+            </div>
+            <h4>Flow ↔ Graph 3-Dot Jump</h4>
+            <p>Jump between Flow and Graph right from any step's 3-dot menu with synced 100% zoom, clean side-panel handling, and a 1.5s animated focus ring.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="box-icon-wrap">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </div>
+            <h4>Execution Heatmap</h4>
+            <p>Visualize step volume, success/error percentages, and IF True/False splits in Published view—plus filter logs directly by step or error code.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="box-icon-wrap">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 16h8"/><path d="M11 11h7"/><path d="M7 6h5"/></svg>
+            </div>
+            <h4>Log Timeline &amp; Export</h4>
+            <p>Analyze latency waterfalls and overlapping step execution like Chrome DevTools, then download visible filtered logs with input, output, and timestamps.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="box-icon-wrap">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h4>Subfunctions in JS Steps</h4>
+            <p>Add app actions inside JavaScript steps using a visual form with connection pickers and generated fields—kept in sync with your code plus one-click Beautify.</p>
           </div>
 
           <div class="feature-box">
             <div class="box-icon-wrap">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
             </div>
-            <h4>Canvas Awareness</h4>
-            <p>SOCKET reads your open canvas, selected step, and execution errors directly, avoiding the need to paste raw logs or step IDs into chat.</p>
+            <h4>Canvas Awareness &amp; Rename</h4>
+            <p>SOCKET reads your open canvas, selected step, and errors directly—and smart step rename cascades updated variable paths across the whole flow.</p>
           </div>
 
           <div class="feature-box">
@@ -391,26 +472,10 @@
 
           <div class="feature-box">
             <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            </div>
-            <h4>Embed Anywhere Support</h4>
-            <p>When viaSocket is embedded inside host applications or SaaS portals, SOCKET automatically identifies the embed iframe and mounts directly inside it.</p>
-          </div>
-
-          <div class="feature-box">
-            <div class="box-icon-wrap">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-            </div>
-            <h4>Developer Hub Ready</h4>
-            <p>Build custom plugs, triggers, authentication handshakes, and API components in Developer Hub with guided code assistance.</p>
-          </div>
-
-          <div class="feature-box">
-            <div class="box-icon-wrap">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
-            <h4>Private by Design</h4>
-            <p>No telemetry, no tracking, and no external databases. API keys and workflow session tokens remain stored securely in your browser profile.</p>
+            <h4>Private &amp; Embed Ready</h4>
+            <p>No telemetry or tracking, works on custom viaSocket embeds and Developer Hub plugs, and opens an interactive feature tour on fresh install.</p>
           </div>
         </div>
       </div>
@@ -604,7 +669,7 @@
           <a href="https://github.com/RoystonSanctis/viasocket-assistant" target="_blank"
             rel="noopener noreferrer">GitHub Repository</a>
           <a href="https://github.com/RoystonSanctis/viasocket-assistant/releases" target="_blank"
-            rel="noopener noreferrer" data-release-link>Release Notes (<span data-release-version>v0.5.3</span>)</a>
+            rel="noopener noreferrer" data-release-link>Release Notes (<span data-release-version>v0.7.3</span>)</a>
           <a href="https://github.com/RoystonSanctis/viasocket-assistant/blob/main/PRIVACY.md" target="_blank"
             rel="noopener noreferrer">Privacy Policy</a>
         </div>

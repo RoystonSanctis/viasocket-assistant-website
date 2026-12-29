@@ -1763,3 +1763,200 @@ kbd {
     display: none;
   }
 }
+
+/* ---------- v0.7.3 Modern Showcase Live Previews ---------- */
+.panel-media-live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-stage {
+  width: 100%;
+  min-height: 290px;
+  border-radius: 14px;
+  background-color: #0d131a;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid rgba(93, 202, 165, 0.22);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  color: #f0f4f8;
+}
+
+.live-graph {
+  display: block;
+}
+
+.lg-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lg-edge {
+  fill: none;
+  stroke: #5dcaa5;
+  stroke-width: 2.2;
+  stroke-dasharray: 220;
+  animation: lgDraw 2.6s ease-in-out infinite alternate;
+}
+
+.lg-edge-blue { stroke: #818cf8; }
+.lg-edge-amber { stroke: #f5b942; }
+
+.lg-node {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: #1a222d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.lg-trigger { left: 18px; top: 52px; }
+.lg-js { left: 205px; top: 50px; border-color: rgba(93, 202, 165, 0.5); }
+.lg-if { left: 52px; top: 158px; border-color: rgba(129, 140, 248, 0.45); }
+.lg-slack { left: 235px; top: 158px; border-color: rgba(245, 185, 66, 0.45); }
+
+.lg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #5dcaa5;
+}
+.lg-dot-blue { background: #818cf8; }
+.lg-dot-amber { background: #f5b942; }
+
+.lg-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #f5b942;
+  color: #171200;
+}
+
+.lg-pill {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(93, 202, 165, 0.16);
+  color: #5dcaa5;
+  border: 1px solid rgba(93, 202, 165, 0.3);
+}
+
+.live-heat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.lh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.lh-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.lh-chip.ok { background: rgba(93, 202, 165, 0.18); color: #5dcaa5; }
+.lh-chip.mid { background: rgba(245, 185, 66, 0.18); color: #f5b942; }
+.lh-chip.err { background: rgba(248, 113, 113, 0.2); color: #f87171; }
+
+.lh-waterfall {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lh-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #b4c0cc;
+}
+
+.lh-row span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lh-track {
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.lh-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  animation: lhPulse 2.4s ease-in-out infinite alternate;
+}
+.lb1 { left: 2%; width: 18%; background: #5dcaa5; }
+.lb2 { left: 20%; width: 24%; background: #f5b942; }
+.lb3 { left: 36%; width: 46%; background: #818cf8; }
+.lb4 { left: 74%; width: 22%; background: #5dcaa5; }
+
+.lh-scale {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #93a0ae;
+}
+
+.lh-gradient {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6, #10b981, #f5b942, #f97316, #ef4444);
+}
+
+.feature-box {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-box:hover {
+  transform: translateY(-3px);
+  border-color: rgba(93, 202, 165, 0.45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+}
+
+.showcase-nav {
+  flex-wrap: wrap;
+}
+
+@keyframes lgDraw {
+  from { stroke-dashoffset: 60; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes lhPulse {
+  from { opacity: 0.78; }
+  to { opacity: 1; }
+}
